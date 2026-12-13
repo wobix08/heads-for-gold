@@ -1,5 +1,6 @@
 // Heads for Gold – Spielseite. Bilder wechseln, Version und Neuigkeiten live aus den GitHub-Releases.
 const REPO = "wobix08/heads-for-gold";
+const NEUIGKEITEN_AB = [0, 1, 9, 85];   // ältere Releases nicht unter „Neuigkeiten“ zeigen
 
 // Medien aus dem echten Spiel (werkzeuge/seite_hochladen.py schreibt bilder/spiel/liste.js):
 // { datei, text } für Bilder in bilder/spiel/, { video, bild, klein, text } für den Kampf-Schnellschnitt.
@@ -190,7 +191,10 @@ fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`)
     }
     const ziel = document.getElementById("meldungen");
     ziel.innerHTML = "";
-    liste.slice(0, 8).forEach(r => {
+    // Neuigkeiten erst ab 0.1.9.85 (User 13.12.2026); ältere Releases bleiben nur für den Download (Grundpaket, Zip)
+    const nr = t => t.replace(/^v/, "").split(".").map(Number);
+    const ab = (t, g) => { const a = nr(t); for (let i = 0; i < g.length; i++) if ((a[i] || 0) !== g[i]) return (a[i] || 0) > g[i]; return true; };
+    liste.filter(r => ab(r.tag_name, NEUIGKEITEN_AB)).slice(0, 8).forEach(r => {
       const m = document.createElement("article");
       m.className = "meldung";
       const h = document.createElement("h3");
