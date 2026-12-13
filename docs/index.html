@@ -9,7 +9,7 @@
 <meta property="og:description" content="Düsterer Autobattler mit Rucksackraster. Frühe Testphase.">
 <meta property="og:image" content="https://wobix08.github.io/heads-for-gold/bilder/kapsel.jpg">
 <link rel="icon" href="bilder/icon.png">
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=20261213131917">
 </head>
 <body>
 
@@ -27,11 +27,18 @@
   <p class="unterzeile">Kopfgeldjagd im Mittelalter · Frühe Testphase</p>
 
   <section class="schaufenster">
-    <div class="medien holz">
+    <div class="medien rahmen">
       <div class="buehne">
         <img id="gross" src="" alt="">
+        <video id="film" muted playsinline preload="metadata" hidden></video>
+        <button class="ton" id="ton" hidden>Ton an</button>
         <button class="pfeil links" id="zurueck" aria-label="Vorheriges Bild">‹</button>
         <button class="pfeil rechts" id="vor" aria-label="Nächstes Bild">›</button>
+      </div>
+      <div class="bildleiste">
+        <span class="zaehler" id="zaehler"></span>
+        <span class="bildtext" id="bildtext"></span>
+        <span class="hinweis">Bilder durchblättern ‹ ›</span>
       </div>
       <div class="streifen" id="streifen"></div>
     </div>
@@ -54,14 +61,14 @@
     </aside>
   </section>
 
-  <section class="kaufen holz" id="installieren-kasten">
+  <section class="kaufen rahmen" id="installieren-kasten">
     <div>
       <h2>Heads for Gold spielen</h2>
       <p>Kostenlose Testversion für Windows. Updates lädt das Spiel danach selbst.</p>
     </div>
     <div class="kaufen-rechts">
       <span class="preis">Kostenlos</span>
-      <a class="knopf" id="laden" href="https://github.com/wobix08/heads-for-gold/releases/latest">Herunterladen</a>
+      <a class="knopf" id="laden" href="https://github.com/wobix08/heads-for-gold/releases/latest"><img src="bilder/knopf_laden.png" alt="Herunterladen"></a>
     </div>
   </section>
 
@@ -106,7 +113,7 @@
     </div>
 
     <aside class="nebenspalte">
-      <section class="holz kasten" id="installieren">
+      <section class="rahmen kasten" id="installieren">
         <h3>Installieren</h3>
         <ol>
           <li>Zip laden und entpacken (Rechtsklick → „Alle extrahieren …“), am besten an einen festen Ort.</li>
@@ -118,17 +125,17 @@
           „Jetzt neu starten“.</p>
       </section>
 
-      <section class="holz kasten">
+      <section class="rahmen kasten">
         <h3>Systemanforderungen</h3>
         <dl class="daten">
           <dt>System</dt><dd>Windows 10/11, 64 Bit</dd>
-          <dt>Grafik</dt><dd>DirectX 12 oder Vulkan</dd>
+          <dt>Grafik</dt><dd>Vulkan-fähige Grafikkarte</dd>
           <dt>Speicher</dt><dd>ca. 1 GB frei</dd>
           <dt>Netz</dt><dd>für Updates und Rivalen</dd>
         </dl>
       </section>
 
-      <section class="holz kasten">
+      <section class="rahmen kasten">
         <h3>Rückmeldung</h3>
         <p>Fehler gefunden oder einen Gegner, der zu fies ist? Sag es dem Entwickler direkt.</p>
       </section>
@@ -138,11 +145,13 @@
 
 <footer class="fuss">
   <p>Heads for Gold · in Entwicklung · Schriften: Grenze Gotisch und Alegreya Sans (SIL Open Font License)</p>
+  <p>Musik im Video: „Battle of Hastings“ von Alexander Nakarada (<a href="https://creatorchords.com">creatorchords.com</a>),
+    Lizenz <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 </footer>
 
 <div class="lupe" id="lupe" hidden><img alt=""></div>
 
-<script src="bilder/spiel/liste.js"></script>
-<script src="seite.js"></script>
+<script src="bilder/spiel/liste.js?v=20261213131917"></script>
+<script src="seite.js?v=20261213131917"></script>
 </body>
 </html>

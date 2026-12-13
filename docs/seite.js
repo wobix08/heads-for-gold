@@ -1,51 +1,95 @@
 // Heads for Gold – Spielseite. Bilder wechseln, Version und Neuigkeiten live aus den GitHub-Releases.
 const REPO = "wobix08/heads-for-gold";
 
-// Bilder aus dem echten Spiel (werkzeuge/seite_bilder.py legt sie in bilder/spiel/ ab).
+// Medien aus dem echten Spiel (werkzeuge/seite_hochladen.py schreibt bilder/spiel/liste.js):
+// { datei, text } für Bilder in bilder/spiel/, { video, bild, klein, text } für den Kampf-Schnellschnitt.
 const BILDER = window.SEITE_BILDER || [];
+const bildPfad = b => b.bild || "bilder/spiel/" + b.datei;
+const kleinPfad = b => b.klein || "bilder/spiel/klein_" + b.datei;
 
 let nr = 0;
+let selbst = true;   // blättert von selbst, bis jemand eingreift
+let uhr = null;
 const gross = document.getElementById("gross");
+const film = document.getElementById("film");
 const streifen = document.getElementById("streifen");
+const ton = document.getElementById("ton");
+ton.onclick = () => {   // Browser spielen Videos nur stumm von selbst ab; Ton erst nach einem Klick
+  film.muted = !film.muted;
+  ton.textContent = film.muted ? "Ton an" : "Ton aus";
+  if (!film.muted) { weiter(); film.play().catch(() => {}); }
+};
 
 function zeigen(i) {
   if (!BILDER.length) return;
   nr = (i + BILDER.length) % BILDER.length;
-  gross.style.opacity = 0;
-  setTimeout(() => {
-    gross.src = "bilder/spiel/" + BILDER[nr].datei;
-    gross.alt = BILDER[nr].text;
-    gross.style.opacity = 1;
-  }, 120);
-  [...streifen.children].forEach((b, k) => b.classList.toggle("an", k === nr));
+  const b = BILDER[nr];
+  document.getElementById("zaehler").textContent = `${nr + 1} / ${BILDER.length}`;
+  document.getElementById("bildtext").textContent = b.text;
+  clearTimeout(uhr);
+  ton.hidden = !b.video;
+  if (b.video) {
+    gross.hidden = true;
+    film.hidden = false;
+    if (!film.src.endsWith(b.video)) { film.src = b.video; film.poster = bildPfad(b); }
+    film.currentTime = 0;
+    film.play().catch(() => {});
+  } else {
+    film.pause();
+    film.hidden = true;
+    gross.hidden = false;
+    gross.style.opacity = 0;
+    setTimeout(() => { gross.src = bildPfad(b); gross.alt = b.text; gross.style.opacity = 1; }, 120);
+    if (selbst) uhr = setTimeout(() => zeigen(nr + 1), 6000);
+  }
+  [...streifen.children].forEach((k, j) => k.classList.toggle("an", j === nr));
   // Nur den Streifen verschieben, nie die Seite (scrollIntoView würde beim Weiterblättern die Seite hochziehen).
   const k = streifen.children[nr];
   if (k) streifen.scrollTo({ left: k.offsetLeft - streifen.offsetLeft - (streifen.clientWidth - k.clientWidth) / 2, behavior: "smooth" });
 }
+function weiter() { selbst = false; clearTimeout(uhr); }
+film.addEventListener("ended", () => { if (selbst) zeigen(nr + 1); else film.play(); });
 
 BILDER.forEach((b, i) => {
+  const rahmen = document.createElement("div");
+  rahmen.className = "klein" + (b.video ? " ist-film" : "");
   const img = document.createElement("img");
-  img.src = "bilder/spiel/klein_" + b.datei;
+  img.src = kleinPfad(b);
   img.alt = b.text;
   img.title = b.text;
   img.loading = "lazy";
-  img.onclick = () => { zeigen(i); weiter(); };
-  streifen.appendChild(img);
+  rahmen.appendChild(img);
+  rahmen.onclick = () => { weiter(); zeigen(i); };
+  streifen.appendChild(rahmen);
 });
-document.getElementById("vor").onclick = () => { zeigen(nr + 1); weiter(); };
-document.getElementById("zurueck").onclick = () => { zeigen(nr - 1); weiter(); };
+document.getElementById("vor").onclick = () => { weiter(); zeigen(nr + 1); };
+document.getElementById("zurueck").onclick = () => { weiter(); zeigen(nr - 1); };
 
-// Von selbst weiterblättern, bis jemand selbst klickt.
-let uhr = setInterval(() => zeigen(nr + 1), 6000);
-function weiter() { clearInterval(uhr); uhr = null; }
+// Wischen auf dem Handy (und mit gedrückter Maus).
+let wischX = null;
+let gewischt = false;
+const buehne = document.querySelector(".buehne");
+buehne.addEventListener("pointerdown", e => { wischX = e.clientX; gewischt = false; });
+buehne.addEventListener("pointerup", e => {
+  if (wischX === null) return;
+  const dx = e.clientX - wischX;
+  wischX = null;
+  if (Math.abs(dx) > 40) { gewischt = true; weiter(); zeigen(nr + (dx < 0 ? 1 : -1)); }
+});
 
 const lupe = document.getElementById("lupe");
-gross.onclick = () => { lupe.querySelector("img").src = gross.src; lupe.hidden = false; weiter(); };
+const lupeZeigen = () => { lupe.querySelector("img").src = bildPfad(BILDER[nr]); };
+gross.onclick = () => {
+  if (gewischt) { gewischt = false; return; }
+  weiter(); lupeZeigen(); lupe.hidden = false;
+};
 lupe.onclick = () => { lupe.hidden = true; };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") lupe.hidden = true;
-  if (e.key === "ArrowRight") { zeigen(nr + 1); weiter(); if (!lupe.hidden) lupe.querySelector("img").src = gross.src.replace(/[^/]+$/, BILDER[nr].datei); }
-  if (e.key === "ArrowLeft") { zeigen(nr - 1); weiter(); if (!lupe.hidden) lupe.querySelector("img").src = gross.src.replace(/[^/]+$/, BILDER[nr].datei); }
+  const schritt = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (!schritt) return;
+  weiter(); zeigen(nr + schritt);
+  if (!lupe.hidden) { if (BILDER[nr].video) lupe.hidden = true; else lupeZeigen(); }
 });
 zeigen(0);
 
