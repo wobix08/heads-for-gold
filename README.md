@@ -6,25 +6,33 @@
   <a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/knopf_seite.png" alt="Zur Spielseite" height="52"></a>
 </p>
 
-<p align="center"><b>Düsterer Autobattler mit Rucksackraster.</b> Kopfgeldjagd im Mittelalter, Kämpfe gegen die
-Aufstellungen echter Spieler. Frühe Testphase, Windows.</p>
+<p align="center"><b>Ein düsterer Autobattler, in dem dein Rucksack kämpft und du nur packst.</b><br>
+Du jagst Kopfgeld im Mittelalter, und deine Rivalen sind andere Spieler. Noch in der Testphase, nur für Windows.</p>
 
 <p align="center"><a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/kampf/kampf.gif" alt="Kämpfe im Schnelldurchlauf" width="100%"></a></p>
 
 <p align="center"><a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/plakat.jpg" alt="Bilder aus dem Spiel" width="100%"></a></p>
 
-## Installieren (einmalig)
+## Installieren (nur einmal nötig)
 
 1. **[Spiel herunterladen (v0.1.5.32, Windows, ca. 250 MB)](https://github.com/wobix08/heads-for-gold/releases/download/v0.1.5.32/HeadsForGold_0.1.5.32.zip)**
-2. Die Zip-Datei entpacken (Rechtsklick → „Alle extrahieren …“), am besten an einen festen Ort, z. B. `Dokumente\Spiele`.
-3. Im Ordner `HeadsForGold` die Datei `HeadsForGold.exe` starten.
-4. Windows zeigt beim ersten Start „Der Computer wurde durch Windows geschützt“: auf **Weitere Informationen** und dann
-   **Trotzdem ausführen** klicken. (Das Spiel ist nicht signiert, das kostet Geld; es ist harmlos.)
+2. Die Zip entpacken (Rechtsklick, dann „Alle extrahieren …“). Am besten an einen Ort, wo der Ordner bleiben kann,
+   zum Beispiel `Dokumente\Spiele`.
+3. Im Ordner `HeadsForGold` die `HeadsForGold.exe` starten.
+4. Beim ersten Start meckert Windows („Der Computer wurde durch Windows geschützt“). Klick auf
+   **Weitere Informationen** und dann auf **Trotzdem ausführen**. Das Spiel ist nicht signiert, weil so eine Signatur
+   Geld kostet. Gefährlich ist es nicht.
 
 ## Updates
 
-Das Spiel sucht beim Start selbst nach Updates und lädt sie im Hintergrund. Ist eins fertig, steht oben links im
-Hauptmenü „Jetzt neu starten“. Nur selten (bei großen Umbauten) muss man die Zip neu laden; dann sagt es das Spiel.
+Um Updates musst du dich nicht kümmern. Das Spiel schaut beim Start selbst nach und lädt sie im Hintergrund. Wenn
+eins fertig ist, steht oben links im Hauptmenü „Jetzt neu starten“. Nur bei großen Umbauten muss man die Zip noch
+einmal laden, und dann sagt einem das Spiel Bescheid.
 
-Spielstand und Einstellungen liegen im Ordner `Saves` neben `HeadsForGold.exe`, Updates im Ordner `Updates`. Beim
-Verschieben des Spiels den ganzen Ordner `HeadsForGold` mitnehmen, dann bleibt alles erhalten.
+Spielstand und Einstellungen liegen im Ordner `Saves` neben der `HeadsForGold.exe`. Wenn du das Spiel verschiebst,
+nimm den ganzen Ordner `HeadsForGold` mit, dann bleibt alles erhalten.
+
+## Rückmeldung
+
+Fehler gefunden oder einen Gegner, der einfach unfair ist? Schreib mir dort, wo du den Link herhast. Mit
+GitHub-Konto geht es auch über [Issues](https://github.com/wobix08/heads-for-gold/issues/new).
