@@ -79,6 +79,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
 .pergament h3 { color: #6a3414; font-size: 25px; margin: 1em 0 .15em; }
 .pergament h2 + h3 { margin-top: .2em; }
 .pergament p { margin: 0 0 .4em; }
+.zahlen { list-style: none; padding: 0; margin: .2em 0 0; columns: 2; }
+.zahlen li { margin-bottom: .25em; break-inside: avoid; }
+.zahlen b { font-family: "Gotisch", serif; font-weight: normal; font-size: 1.35em; color: #5a2a10; margin-right: .2em; }
 .anforderung { font-size: 16px; margin: .8em 0 .4em; }
 
 /* Schaufenster: Medien links, Infos rechts */
