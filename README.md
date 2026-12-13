@@ -1,7 +1,7 @@
 <p align="center"><a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/banner.jpg" alt="Heads for Gold" width="100%"></a></p>
 
 <p align="center">
-  <a href="https://github.com/wobix08/heads-for-gold/releases/download/v0.1.8.82/HeadsForGold_0.1.8.82.zip"><img src="docs/bilder/knopf_laden.png" alt="Herunterladen" height="52"></a>
+  <a href="https://github.com/wobix08/heads-for-gold/releases/download/v0.1.9.84/HeadsForGold_0.1.9.84.zip"><img src="docs/bilder/knopf_laden.png" alt="Herunterladen" height="52"></a>
   &nbsp;
   <a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/knopf_seite.png" alt="Zur Spielseite" height="52"></a>
 </p>
@@ -15,7 +15,7 @@ Du jagst Kopfgeld im Mittelalter, und deine Rivalen sind andere Spieler. Noch in
 
 ## Installieren (nur einmal nötig)
 
-1. **[Spiel herunterladen (v0.1.8.82, Windows, ca. 250 MB)](https://github.com/wobix08/heads-for-gold/releases/download/v0.1.8.82/HeadsForGold_0.1.8.82.zip)**
+1. **[Spiel herunterladen (v0.1.9.84, Windows, ca. 250 MB)](https://github.com/wobix08/heads-for-gold/releases/download/v0.1.9.84/HeadsForGold_0.1.9.84.zip)**
 2. Die Zip entpacken (Rechtsklick, dann „Alle extrahieren …“). Am besten an einen Ort, wo der Ordner bleiben kann,
    zum Beispiel `Dokumente\Spiele`.
 3. Im Ordner `HeadsForGold` die `HeadsForGold.exe` starten.
