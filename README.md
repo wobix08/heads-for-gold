@@ -9,6 +9,8 @@
 <p align="center"><b>Düsterer Autobattler mit Rucksackraster.</b> Kopfgeldjagd im Mittelalter, Kämpfe gegen die
 Aufstellungen echter Spieler. Frühe Testphase, Windows.</p>
 
+<p align="center"><a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/kampf/kampf.gif" alt="Kämpfe im Schnelldurchlauf" width="100%"></a></p>
+
 <p align="center"><a href="https://wobix08.github.io/heads-for-gold/"><img src="docs/bilder/plakat.jpg" alt="Bilder aus dem Spiel" width="100%"></a></p>
 
 ## Installieren (einmalig)
