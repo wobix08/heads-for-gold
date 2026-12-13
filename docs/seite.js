@@ -16,8 +16,11 @@ const streifen = document.getElementById("streifen");
 const ton = document.getElementById("ton");
 const tonKnopf = document.getElementById("ton_knopf");
 const tonRegler = document.getElementById("ton_regler");
+const spielKnopf = document.getElementById("spiel_knopf");
+const fortschritt = document.getElementById("fortschritt");
+const START_LAUTSTAERKE = 0.25;   // User 13.12.2026
 // Browser spielen Videos nur stumm von selbst ab: Ton kommt mit dem ersten Klick auf Knopf oder Regler.
-film.volume = 0.5;
+film.volume = START_LAUTSTAERKE;
 function tonZeigen() {
   const an = !film.muted && film.volume > 0;
   tonKnopf.textContent = an ? (film.volume < 0.5 ? "🔉" : "🔊") : "🔇";
@@ -26,10 +29,12 @@ function tonZeigen() {
 }
 tonKnopf.onclick = () => {
   film.muted = !film.muted;
-  if (!film.muted) { weiter(); if (film.volume === 0) { film.volume = 0.5; tonRegler.value = 50; } film.play().catch(() => {}); }
+  if (!film.muted) {
+    weiter();
+    if (film.volume === 0) { film.volume = START_LAUTSTAERKE; tonRegler.value = START_LAUTSTAERKE * 100; }
+    film.play().catch(() => {});
+  }
   tonZeigen();
-// Ziehen am Regler ist kein Wischen
-["pointerdown", "pointerup"].forEach(ev => ton.addEventListener(ev, e => e.stopPropagation()));
 };
 tonRegler.oninput = () => {
   film.volume = tonRegler.value / 100;
@@ -38,6 +43,45 @@ tonRegler.oninput = () => {
   tonZeigen();
 };
 tonZeigen();
+
+// Pause und Fortschritt
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function spielZeigen() {
+  spielKnopf.textContent = film.paused ? "▶" : "⏸";
+  spielKnopf.setAttribute("aria-label", film.paused ? "Abspielen" : "Pause");
+}
+function umschalten() {
+  weiter();
+  if (film.paused) film.play().catch(() => {}); else film.pause();
+}
+spielKnopf.onclick = umschalten;
+film.addEventListener("play", spielZeigen);
+film.addEventListener("pause", spielZeigen);
+film.addEventListener("timeupdate", () => {
+  const d = film.duration || 0;
+  document.getElementById("gelaufen").style.width = d ? (film.currentTime / d * 100) + "%" : "0";
+  document.getElementById("zeit").textContent = `${mmss(film.currentTime)} / ${mmss(d)}`;
+});
+// Auf den Balken klicken oder ziehen springt an die Stelle
+let ziehen = false;
+function springen(e) {
+  const r = fortschritt.getBoundingClientRect();
+  const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+  if (film.duration) film.currentTime = x * film.duration;
+}
+fortschritt.addEventListener("pointerdown", e => { ziehen = true; weiter(); fortschritt.setPointerCapture(e.pointerId); springen(e); });
+fortschritt.addEventListener("pointermove", e => { if (ziehen) springen(e); });
+fortschritt.addEventListener("pointerup", () => { ziehen = false; });
+fortschritt.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+    e.stopPropagation(); e.preventDefault(); weiter();
+    film.currentTime = Math.max(0, film.currentTime + (e.key === "ArrowRight" ? 2 : -2));
+  }
+});
+// Klick aufs Video: Pause/weiter (Wischen bleibt Bildwechsel)
+film.addEventListener("click", () => { if (gewischt) { gewischt = false; return; } umschalten(); });
+// Bedienen der Leiste ist kein Wischen
+["pointerdown", "pointerup"].forEach(ev => ton.addEventListener(ev, e => e.stopPropagation()));
 
 function zeigen(i) {
   if (!BILDER.length) return;
@@ -105,6 +149,7 @@ gross.onclick = () => {
 lupe.onclick = () => { lupe.hidden = true; };
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") lupe.hidden = true;
+  if (e.key === " " && BILDER[nr] && BILDER[nr].video && !film.hidden) { e.preventDefault(); umschalten(); return; }
   const schritt = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
   if (!schritt) return;
   weiter(); zeigen(nr + schritt);

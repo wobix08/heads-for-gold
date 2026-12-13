@@ -90,15 +90,29 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
   font: 38px/44px "Alegreya", serif; text-align: center; padding: 0;
   box-shadow: 0 2px 10px #000; transition: background .15s, transform .15s;
 }
-.ton {   /* Lautstärke des Videos: Knopf (stumm/an) und Regler, Standard 50 % */
-  position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px;
-  padding: 6px 12px; border: 2px solid #d9a93acc; border-radius: 3px; background: #000000c8;
-  box-shadow: 0 2px 10px #000; color: var(--gold-hell); font: bold 15px "Alegreya", serif;
+.steuerung {   /* Videoleiste: Pause, Fortschritt (klicken/ziehen), Zeit, Lautstärke (Start 25 %) */
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px;
+  padding: 18px 14px 8px; background: linear-gradient(transparent, #000000e0 45%);
+  color: var(--gold-hell); font: bold 15px "Alegreya", serif;
 }
-.ton[hidden] { display: none; }
-.ton button { border: 0; background: none; cursor: pointer; font-size: 20px; padding: 0; line-height: 1; }
-.ton input { width: 120px; accent-color: var(--gold); cursor: pointer; }
-.ton span { min-width: 3.2em; text-align: right; }
+.steuerung[hidden] { display: none; }
+.steuerung button {
+  border: 0; background: none; cursor: pointer; font-size: 20px; padding: 0; line-height: 1;
+  color: var(--gold-hell); width: 26px; text-align: center;
+}
+.fortschritt {
+  flex: 1; height: 8px; border-radius: 4px; background: #ffffff30; cursor: pointer; position: relative;
+  outline: none;
+}
+.fortschritt:hover, .fortschritt:focus-visible { height: 11px; }
+.gelaufen { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; background: var(--gold); }
+.gelaufen::after {   /* Griff am Ende des Balkens */
+  content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
+  border-radius: 50%; background: var(--gold-hell); box-shadow: 0 0 4px #000;
+}
+.zeit { white-space: nowrap; font-weight: normal; color: #eee3cc; }
+.steuerung input { width: 100px; accent-color: var(--gold); cursor: pointer; }
+.steuerung .wert { min-width: 3.2em; text-align: right; }
 .pfeil:hover { background: #2a1d10e0; transform: translateY(-50%) scale(1.08); }
 .pfeil.links { left: 14px; } .pfeil.rechts { right: 14px; }
 .bildleiste {
@@ -179,5 +193,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
   .titel { font-size: 44px; }
   .kopf nav { display: none; }
   .hinweis { display: none; }
+  .zeit, .steuerung .wert { display: none; }
+  .steuerung input { width: 70px; }
   .kaufen { flex-direction: column; align-items: stretch; }
 }

@@ -9,7 +9,7 @@
 <meta property="og:description" content="Düsterer Autobattler mit Rucksackraster. Frühe Testphase.">
 <meta property="og:image" content="https://wobix08.github.io/heads-for-gold/bilder/kapsel.jpg">
 <link rel="icon" href="bilder/icon.png">
-<link rel="stylesheet" href="stil.css?v=20261213133118">
+<link rel="stylesheet" href="stil.css?v=20261213133925">
 </head>
 <body>
 
@@ -31,10 +31,15 @@
       <div class="buehne">
         <img id="gross" src="" alt="">
         <video id="film" muted playsinline preload="metadata" hidden></video>
-        <div class="ton" id="ton" hidden>
+        <div class="steuerung" id="ton" hidden>
+          <button id="spiel_knopf" aria-label="Pause">⏸</button>
+          <div class="fortschritt" id="fortschritt" role="slider" aria-label="Stelle im Video" tabindex="0">
+            <div class="gelaufen" id="gelaufen"></div>
+          </div>
+          <span class="zeit" id="zeit">0:00 / 0:00</span>
           <button id="ton_knopf" aria-label="Ton an">🔇</button>
-          <input id="ton_regler" type="range" min="0" max="100" value="50" aria-label="Lautstärke">
-          <span id="ton_wert">50 %</span>
+          <input id="ton_regler" type="range" min="0" max="100" value="25" aria-label="Lautstärke">
+          <span class="wert" id="ton_wert">25 %</span>
         </div>
         <button class="pfeil links" id="zurueck" aria-label="Vorheriges Bild">‹</button>
         <button class="pfeil rechts" id="vor" aria-label="Nächstes Bild">›</button>
@@ -155,7 +160,7 @@
 
 <div class="lupe" id="lupe" hidden><img alt=""></div>
 
-<script src="bilder/spiel/liste.js?v=20261213133118"></script>
-<script src="seite.js?v=20261213133118"></script>
+<script src="bilder/spiel/liste.js?v=20261213133925"></script>
+<script src="seite.js?v=20261213133925"></script>
 </body>
 </html>
