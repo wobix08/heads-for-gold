@@ -9,7 +9,7 @@
 <meta property="og:description" content="Düsterer Autobattler mit Rucksackraster. Frühe Testphase.">
 <meta property="og:image" content="https://wobix08.github.io/heads-for-gold/bilder/kapsel.jpg">
 <link rel="icon" href="bilder/icon.png">
-<link rel="stylesheet" href="stil.css?v=20261213132009">
+<link rel="stylesheet" href="stil.css?v=20261213133118">
 </head>
 <body>
 
@@ -31,7 +31,11 @@
       <div class="buehne">
         <img id="gross" src="" alt="">
         <video id="film" muted playsinline preload="metadata" hidden></video>
-        <button class="ton" id="ton" hidden>Ton an</button>
+        <div class="ton" id="ton" hidden>
+          <button id="ton_knopf" aria-label="Ton an">🔇</button>
+          <input id="ton_regler" type="range" min="0" max="100" value="50" aria-label="Lautstärke">
+          <span id="ton_wert">50 %</span>
+        </div>
         <button class="pfeil links" id="zurueck" aria-label="Vorheriges Bild">‹</button>
         <button class="pfeil rechts" id="vor" aria-label="Nächstes Bild">›</button>
       </div>
@@ -151,7 +155,7 @@
 
 <div class="lupe" id="lupe" hidden><img alt=""></div>
 
-<script src="bilder/spiel/liste.js?v=20261213132009"></script>
-<script src="seite.js?v=20261213132009"></script>
+<script src="bilder/spiel/liste.js?v=20261213133118"></script>
+<script src="seite.js?v=20261213133118"></script>
 </body>
 </html>

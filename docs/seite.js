@@ -14,11 +14,30 @@ const gross = document.getElementById("gross");
 const film = document.getElementById("film");
 const streifen = document.getElementById("streifen");
 const ton = document.getElementById("ton");
-ton.onclick = () => {   // Browser spielen Videos nur stumm von selbst ab; Ton erst nach einem Klick
+const tonKnopf = document.getElementById("ton_knopf");
+const tonRegler = document.getElementById("ton_regler");
+// Browser spielen Videos nur stumm von selbst ab: Ton kommt mit dem ersten Klick auf Knopf oder Regler.
+film.volume = 0.5;
+function tonZeigen() {
+  const an = !film.muted && film.volume > 0;
+  tonKnopf.textContent = an ? (film.volume < 0.5 ? "🔉" : "🔊") : "🔇";
+  tonKnopf.setAttribute("aria-label", an ? "Ton aus" : "Ton an");
+  document.getElementById("ton_wert").textContent = Math.round(film.volume * 100) + " %";
+}
+tonKnopf.onclick = () => {
   film.muted = !film.muted;
-  ton.textContent = film.muted ? "Ton an" : "Ton aus";
-  if (!film.muted) { weiter(); film.play().catch(() => {}); }
+  if (!film.muted) { weiter(); if (film.volume === 0) { film.volume = 0.5; tonRegler.value = 50; } film.play().catch(() => {}); }
+  tonZeigen();
+// Ziehen am Regler ist kein Wischen
+["pointerdown", "pointerup"].forEach(ev => ton.addEventListener(ev, e => e.stopPropagation()));
 };
+tonRegler.oninput = () => {
+  film.volume = tonRegler.value / 100;
+  film.muted = film.volume === 0;
+  weiter();
+  tonZeigen();
+};
+tonZeigen();
 
 function zeigen(i) {
   if (!BILDER.length) return;

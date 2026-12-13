@@ -90,13 +90,15 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
   font: 38px/44px "Alegreya", serif; text-align: center; padding: 0;
   box-shadow: 0 2px 10px #000; transition: background .15s, transform .15s;
 }
-.ton {
-  position: absolute; right: 14px; bottom: 14px; padding: 6px 14px; cursor: pointer;
-  border: 2px solid #d9a93acc; border-radius: 3px; background: #000000c0; color: var(--gold-hell);
-  font: bold 16px "Alegreya", serif; box-shadow: 0 2px 10px #000;
+.ton {   /* Lautstärke des Videos: Knopf (stumm/an) und Regler, Standard 50 % */
+  position: absolute; right: 14px; bottom: 14px; display: flex; align-items: center; gap: 10px;
+  padding: 6px 12px; border: 2px solid #d9a93acc; border-radius: 3px; background: #000000c8;
+  box-shadow: 0 2px 10px #000; color: var(--gold-hell); font: bold 15px "Alegreya", serif;
 }
-.ton:hover { background: #2a1d10e0; }
 .ton[hidden] { display: none; }
+.ton button { border: 0; background: none; cursor: pointer; font-size: 20px; padding: 0; line-height: 1; }
+.ton input { width: 120px; accent-color: var(--gold); cursor: pointer; }
+.ton span { min-width: 3.2em; text-align: right; }
 .pfeil:hover { background: #2a1d10e0; transform: translateY(-50%) scale(1.08); }
 .pfeil.links { left: 14px; } .pfeil.rechts { right: 14px; }
 .bildleiste {
