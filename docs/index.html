@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heads for Gold</title>
+<meta name="description" content="Heads for Gold – düsterer Autobattler mit Rucksackraster. Kopfgeldjagd im Mittelalter, Kämpfe gegen die Aufstellungen echter Spieler.">
+<meta property="og:title" content="Heads for Gold">
+<meta property="og:description" content="Düsterer Autobattler mit Rucksackraster. Frühe Testphase.">
+<meta property="og:image" content="https://wobix08.github.io/heads-for-gold/bilder/kapsel.jpg">
+<link rel="icon" href="bilder/icon.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<header class="kopf">
+  <a class="marke" href="#"><img src="bilder/icon.png" alt=""><span>Heads for Gold</span></a>
+  <nav>
+    <a href="#ueber">Über das Spiel</a>
+    <a href="#neuigkeiten">Neuigkeiten</a>
+    <a href="#installieren">Installieren</a>
+  </nav>
+</header>
+
+<main>
+  <h1 class="titel">Heads for Gold</h1>
+  <p class="unterzeile">Kopfgeldjagd im Mittelalter · Frühe Testphase</p>
+
+  <section class="schaufenster">
+    <div class="medien holz">
+      <div class="buehne">
+        <img id="gross" src="" alt="">
+        <button class="pfeil links" id="zurueck" aria-label="Vorheriges Bild">‹</button>
+        <button class="pfeil rechts" id="vor" aria-label="Nächstes Bild">›</button>
+      </div>
+      <div class="streifen" id="streifen"></div>
+    </div>
+
+    <aside class="seitenleiste">
+      <img class="kapsel" src="bilder/kapsel.jpg" alt="Heads for Gold">
+      <p class="kurz">Du jagst Gesindel, Elite und Rivalen gegen Kopfgeld. Gekämpft wird von selbst: Was zählt, ist,
+        was du vorher in deinen Rucksack packst und wie es zusammenspielt. Der Wirt nimmt nur saubere Ohren.</p>
+      <dl class="daten">
+        <dt>Stand</dt><dd>Frühe Testphase</dd>
+        <dt>Version</dt><dd id="version">–</dd>
+        <dt>Letztes Update</dt><dd id="datum">–</dd>
+        <dt>System</dt><dd>Windows</dd>
+        <dt>Sprache</dt><dd>Deutsch</dd>
+      </dl>
+      <div class="schlagworte">
+        <span>Autobattler</span><span>Rucksack</span><span>Roguelite</span><span>Düsteres Mittelalter</span>
+        <span>Asynchrones PvP</span><span>Strategie</span><span>Einzelspieler</span>
+      </div>
+    </aside>
+  </section>
+
+  <section class="kaufen holz" id="installieren-kasten">
+    <div>
+      <h2>Heads for Gold spielen</h2>
+      <p>Kostenlose Testversion für Windows. Updates lädt das Spiel danach selbst.</p>
+    </div>
+    <div class="kaufen-rechts">
+      <span class="preis">Kostenlos</span>
+      <a class="knopf" id="laden" href="https://github.com/wobix08/heads-for-gold/releases/latest">Herunterladen</a>
+    </div>
+  </section>
+
+  <div class="spalten">
+    <div class="hauptspalte">
+      <section id="ueber" class="pergament">
+        <h2>Über dieses Spiel</h2>
+        <p>Die Gilde zahlt für Köpfe, nicht für Ausreden. Als Kopfgeldjäger ziehst du mit deinem Knecht über Land,
+          von Station zu Station: Markt, Schmiede, Wegkreuz, Truhe – und immer wieder Leute, die dich lieber tot
+          sähen.</p>
+        <p>Jeder Gegenstand in deinem Rucksack hat seinen eigenen Takt und löst im Kampf von selbst aus. Du schlägst
+          nicht zu, du planst: Was liegt neben was, welches Element verstärkt welches, und wie lange hält dein Held
+          durch, wenn der Plan nicht aufgeht.</p>
+        <p>Die gefährlichsten Gegner sind andere Jäger. Rivalen sind die Aufstellungen echter Spieler – du triffst
+          ihre Rucksäcke, nicht ihre Ausreden.</p>
+      </section>
+
+      <section class="pergament">
+        <h2>Was dich erwartet</h2>
+        <ul class="liste">
+          <li><b>Rucksack statt Fähigkeiten.</b> Kein Knopfdrücken im Kampf. Alles wird vorher eingestellt, dann
+            entscheidet der Inhalt deines Rucksacks.</li>
+          <li><b>Jede Rechnung sichtbar.</b> Alle Werte offen, jeder Treffer nachvollziehbar. Wenn du stirbst, weißt
+            du warum.</li>
+          <li><b>Held und Knecht.</b> Ein Held mit Klasse und Element, dazu ein Knecht mit genau einer Regel, die
+            deine Jagd verändert.</li>
+          <li><b>Acht Klassen, viele Elemente.</b> Krieger, Bogenschütze, Pechköchin, Meuchler, Puppenspieler,
+            Steinmetz, Kräuterfrau, Wanderprediger. Elemente reagieren miteinander.</li>
+          <li><b>Artefakte.</b> Selten, stark und multiplikativ stapelbar. Hier wird aus einem guten Lauf ein
+            unanständiger.</li>
+          <li><b>Rivalen aus Fleisch und Blut.</b> Kämpfe gegen die Aufstellungen anderer Spieler, zugeordnet nach
+            Fortschritt.</li>
+          <li><b>Fortschritt, der zählt.</b> Zwischen den Läufen wirst du spürbar stärker. Hart, aber ohne
+            Grinden.</li>
+        </ul>
+      </section>
+
+      <section id="neuigkeiten">
+        <h2 class="ueberschrift">Neuigkeiten</h2>
+        <div id="meldungen"><p class="leise">Lade Neuigkeiten …</p></div>
+      </section>
+    </div>
+
+    <aside class="nebenspalte">
+      <section class="holz kasten" id="installieren">
+        <h3>Installieren</h3>
+        <ol>
+          <li>Zip laden und entpacken (Rechtsklick → „Alle extrahieren …“), am besten an einen festen Ort.</li>
+          <li><code>HeadsForGold.exe</code> starten.</li>
+          <li>Windows warnt beim ersten Start: <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>. Das Spiel
+            ist nicht signiert, das kostet Geld; es ist harmlos.</li>
+        </ol>
+        <p class="leise">Updates lädt das Spiel beim Start im Hintergrund. Ist eins fertig, steht im Hauptmenü
+          „Jetzt neu starten“.</p>
+      </section>
+
+      <section class="holz kasten">
+        <h3>Systemanforderungen</h3>
+        <dl class="daten">
+          <dt>System</dt><dd>Windows 10/11, 64 Bit</dd>
+          <dt>Grafik</dt><dd>DirectX 12 oder Vulkan</dd>
+          <dt>Speicher</dt><dd>ca. 1 GB frei</dd>
+          <dt>Netz</dt><dd>für Updates und Rivalen</dd>
+        </dl>
+      </section>
+
+      <section class="holz kasten">
+        <h3>Rückmeldung</h3>
+        <p>Fehler gefunden oder einen Gegner, der zu fies ist? Sag es dem Entwickler direkt.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="fuss">
+  <p>Heads for Gold · in Entwicklung · Schriften: Grenze Gotisch und Alegreya Sans (SIL Open Font License)</p>
+</footer>
+
+<div class="lupe" id="lupe" hidden><img alt=""></div>
+
+<script src="bilder/spiel/liste.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>
