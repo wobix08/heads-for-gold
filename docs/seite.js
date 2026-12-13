@@ -17,6 +17,7 @@ const ton = document.getElementById("ton");
 const tonKnopf = document.getElementById("ton_knopf");
 const tonRegler = document.getElementById("ton_regler");
 const spielKnopf = document.getElementById("spiel_knopf");
+const buehne = document.querySelector(".buehne");
 const fortschritt = document.getElementById("fortschritt");
 const START_LAUTSTAERKE = 0.25;   // User 13.12.2026
 // Browser spielen Videos nur stumm von selbst ab: Ton kommt mit dem ersten Klick auf Knopf oder Regler.
@@ -47,6 +48,7 @@ tonZeigen();
 // Pause und Fortschritt
 const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 function spielZeigen() {
+  buehne.classList.toggle("angehalten", film.paused && !film.hidden);
   spielKnopf.textContent = film.paused ? "▶" : "⏸";
   spielKnopf.setAttribute("aria-label", film.paused ? "Abspielen" : "Pause");
 }
@@ -100,6 +102,7 @@ function zeigen(i) {
   } else {
     film.pause();
     film.hidden = true;
+    buehne.classList.remove("angehalten");
     gross.hidden = false;
     gross.style.opacity = 0;
     setTimeout(() => { gross.src = bildPfad(b); gross.alt = b.text; gross.style.opacity = 1; }, 120);
@@ -131,7 +134,6 @@ document.getElementById("zurueck").onclick = () => { weiter(); zeigen(nr - 1); }
 // Wischen auf dem Handy (und mit gedrückter Maus).
 let wischX = null;
 let gewischt = false;
-const buehne = document.querySelector(".buehne");
 buehne.addEventListener("pointerdown", e => { wischX = e.clientX; gewischt = false; });
 buehne.addEventListener("pointerup", e => {
   if (wischX === null) return;

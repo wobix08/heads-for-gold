@@ -52,7 +52,10 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
   border: 24px solid transparent;
   border-image: url("bilder/rahmen/menue_rahmen.png") 31 fill / 24px round;
   padding: 0;
-  box-shadow: 0 10px 30px #000c;
+  /* Ecken des Rahmens sind schräg und durchsichtig: kein eckiger Schatten, kein Hintergrund unter dem Rand
+     (User 13.12.2026: schwarze Ecken wie im Spiel will er auf der Seite nicht) */
+  background-clip: padding-box;
+  filter: drop-shadow(0 8px 14px #000a);
 }
 .rahmen.kasten { padding: 8px 10px; margin-bottom: 22px; }
 .rahmen.kasten h3 { font-size: 26px; }
@@ -81,7 +84,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
 /* Schaufenster: Medien links, Infos rechts */
 .schaufenster { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 26px; align-items: start; }
 /* Schaukasten: schwarze Bühne, Bildleiste mit Zähler, Vorschaubilder auf Schwarz (User: nicht braun in braun) */
-.medien { background: #000; }
+.medien { background-color: #000; }
 .medien.rahmen { border-image-outset: 0; }
 .buehne { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; touch-action: pan-y; }
 .buehne [hidden] { display: none !important; }
@@ -100,6 +103,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 26px 20px 40px; }
   color: var(--gold-hell); font: bold 15px "Alegreya", serif;
 }
 .steuerung[hidden] { display: none; }
+/* Leiste nur bei Maus über dem Video, bei Pause oder beim Bedienen per Tastatur (User 13.12.2026) */
+.steuerung { opacity: 0; transition: opacity .35s; }
+.buehne:hover .steuerung, .steuerung:focus-within, .buehne.angehalten .steuerung { opacity: 1; }
 .steuerung button {
   border: 0; background: none; cursor: pointer; font-size: 20px; padding: 0; line-height: 1;
   color: var(--gold-hell); width: 26px; text-align: center;
